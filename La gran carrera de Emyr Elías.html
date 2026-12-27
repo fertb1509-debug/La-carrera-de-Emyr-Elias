@@ -1,0 +1,111 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>La gran carrera de Emyr Elías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Juego infantil en español con carros, trenes y aviones para Emyr Elías. Estilo de carreras: armar el tren de su nombre, buscar vehículos y resolver rompecabezas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap">
+<style>
+/* un solo aspecto: cielo claro, botones grandes, calma */
+:root{--cielo:#fdf0d5;--tinta:#17324d;--papel:#fff;--rojo:#e0655a;--sol:#f4c04e;--pasto:#8cc084;--azul:#4f8fc4;color-scheme:light}
+body{background:var(--cielo);color:var(--tinta);font-family:Fredoka,system-ui,sans-serif;font-weight:500}
+main{max-width:720px;margin:0 auto;padding-block:14px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(1.8rem,8vw,2.8rem);text-align:center;margin:8px 0;line-height:1.1}
+h2{font-size:clamp(1.4rem,6vw,2rem);text-align:center;margin:12px 0;min-height:1.3em}
+button{font:inherit;color:inherit;background:var(--papel);border:4px solid var(--tinta);border-radius:24px;cursor:pointer;touch-action:manipulation;padding:10px}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:5px solid var(--azul);outline-offset:3px}
+.barra{display:flex;justify-content:space-between;gap:10px}
+.barra button{font-size:1.1rem;padding:8px 16px;border-width:3px}
+.lista{display:grid;gap:14px}
+.menu{display:flex;align-items:center;gap:14px;font-size:1.5rem;text-align:left}
+.menu svg{width:110px;flex:none}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rejilla button{font-size:1.4rem;min-width:0}
+svg{display:block;width:100%;height:auto}
+.tren{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:90px}
+.vagon{width:64px;height:76px;font-size:2.4rem;font-weight:700;padding:0;border-radius:14px;background:var(--sol)}
+.hueco{background:transparent;border-style:dashed;opacity:.6}
+.pista{background:#4a4f57;height:22px;border-radius:6px;margin:6px 0 20px;position:relative}
+.pista::after{content:"";position:absolute;left:8px;right:8px;top:9px;border-top:4px dashed #fff}
+.meta{height:22px;border:3px solid var(--tinta);border-radius:8px;margin-bottom:8px;background:repeating-conic-gradient(#17324d 0 25%,#fff 0 50%) 0 0/16px 16px}
+.copa{font-size:5rem;text-align:center}
+.tablero{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 auto 16px;background:#fff;border:4px solid var(--tinta);border-radius:12px}
+.sombra{position:absolute;inset:0;opacity:.2}
+.casa{position:relative;background:transparent;border:2px dashed var(--tinta);border-radius:0;padding:0;min-width:0;opacity:1}
+.casa.brilla{box-shadow:inset 0 0 0 7px var(--sol)}
+.letra{width:100%;font-size:6rem;font-weight:700;background:var(--sol)}
+.brilla{border-color:var(--azul);box-shadow:0 0 0 7px var(--sol)}
+.frase{font-size:1.8rem;text-align:center;background:var(--papel);border-radius:20px;padding:14px;min-height:1.3em;margin-bottom:14px}
+.estrellas{text-align:center;font-size:2rem;letter-spacing:6px;min-height:1.4em;color:var(--rojo)}
+.pasa{animation:pasa 3s ease-in-out}
+@keyframes pasa{from{transform:translateX(-60%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.pasa{animation:none}button:active{transform:none}}
+</style>
+<main>
+<div class="barra"><button id="inicio" hidden>⬅ Inicio</button><span></span><button id="voz">🔊 Sonido sí</button></div>
+<div id="app"></div>
+</main>
+<script>
+const app=document.getElementById('app');
+const rueda=(x,y)=>`<circle cx="${x}" cy="${y}" r="13" fill="#17324d"/><circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`;
+const svg=c=>`<svg viewBox="0 0 160 110" aria-hidden="true"><g stroke="#17324d" stroke-width="4" stroke-linejoin="round">${c}</g></svg>`;
+const rotulo=(x,y)=>`<text x="${x}" y="${y}" font-size="17" font-weight="700" text-anchor="middle" fill="#17324d" stroke="none" font-family="Fredoka,sans-serif">EMYR</text>`;
+const V={
+carro:['el carro',svg(`<path fill="#3fa46a" d="M12 82V60l22-6 18-24h50l22 25 24 6v21z"/><path fill="#dceff7" d="M56 38h20v17H43zM84 38h15l15 17H84z"/>${rotulo(80,76)}${rueda(45,84)}${rueda(118,84)}`)],
+tren:['el tren',svg(`<path fill="#4f8fc4" d="M14 82V28h54v18h68v36z"/><path fill="#f4c04e" d="M108 46V22h20v24z"/><path fill="#dceff7" d="M26 38h30v20H26z"/>${rotulo(102,70)}${rueda(38,86)}${rueda(80,86)}${rueda(118,86)}`)],
+avion:['el avión',svg(`<path fill="#fff" d="M16 56q0-13 20-13h92q22 3 22 14t-22 13H36q-20-1-20-14z"/><path fill="#f4c04e" d="M66 46 88 12h16L94 45zM66 68l22 32h16L94 69zM18 48 14 24h14l16 20z"/>${rotulo(80,63)}`)],
+bus:['el bus',svg(`<rect fill="#f4c04e" x="12" y="22" width="136" height="62" rx="12"/><path fill="#dceff7" d="M24 34h26v20H24zM60 34h26v20H60zM96 34h38v20H96z"/>${rotulo(78,75)}${rueda(42,86)}${rueda(118,86)}`)],
+barco:['el barco',svg(`<path fill="#fff" d="M46 62V34h58v28z"/><path fill="#e0655a" d="M12 60h136l-20 30H32z"/><path fill="#4f8fc4" d="M70 34V14h20v20z"/>${rotulo(80,81)}<path fill="none" d="M8 100q18-12 36 0t36 0 36 0 36 0"/>`)],
+moto:['la moto',svg(`<path fill="#9b6fc4" d="M42 76l20-30h30l8 12 20 18H88z"/><path fill="none" d="M92 46l8-20h16M100 40l20 36"/>${rueda(38,82)}${rueda(122,82)}`)],
+camion:['el camión',svg(`<rect fill="#f08c35" x="10" y="24" width="92" height="58" rx="6"/><path fill="#f08c35" d="M102 42h28l20 22v18h-48z"/><path fill="#dceff7" d="M110 50h17l11 13h-28z"/>${rotulo(56,60)}${rueda(36,86)}${rueda(76,86)}${rueda(128,86)}`)],
+helicoptero:['el helicóptero',svg(`<path fill="none" d="M30 18h104M82 18v20M42 96h80M62 80v16M102 80v16"/><path fill="#ef8fb0" d="M46 58q0-22 36-22t44 26q0 20-40 20t-40-24zM50 52 12 44v-16l14 14 28 4z"/><path fill="#dceff7" d="M94 44q22 4 26 20H94z"/>${rotulo(72,66)}`)],
+cohete:['el cohete',svg(`<path fill="#f4c04e" d="M36 40 8 55l28 15 -8-15z"/><path fill="#c9d3dd" d="M36 34h70q34 6 46 21-12 15-46 21H36z"/><path fill="#4f8fc4" d="M46 34 34 14h22l22 20zM46 76 34 96h22l22-20z"/><circle fill="#dceff7" cx="116" cy="55" r="10"/>${rotulo(72,61)}`)]
+};
+let conSonido=true,ctx,turno=0;
+function decir(t){if(!conSonido||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-US';u.rate=.8;speechSynthesis.speak(u)}
+function nota(f,d=0,l=.25){if(!conSonido)return;try{ctx=ctx||new AudioContext();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+l)}catch(e){}}
+const alegre=()=>[523,659,784].forEach((f,i)=>nota(f,i*.18));
+function pantalla(html){turno++;app.innerHTML=html;document.getElementById('inicio').hidden=false}
+const tarjeta=k=>`<button data-k="${k}">${V[k][1]}${V[k][0]}</button>`;
+const todos=(sel,fn)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+function inicio(){pantalla(`<h1>La gran carrera de<br>Emyr Elías</h1><div class="meta"></div><div class="pasa">${V.carro[1]}</div><div class="pista"></div>
+<div class="lista"><button class="menu" id="a">${V.tren[1]}El tren de mi nombre</button><button class="menu" id="b">${V.helicoptero[1]}Busca, Emyr</button><button class="menu" id="c">${V.camion[1]}Rompecabezas</button></div>`);
+document.getElementById('inicio').hidden=true;a.onclick=nombre;b.onclick=()=>busca(0,[]);c.onclick=elegir}
+function nombre(){const L=[...'EMYRELIAS'];let i=0;pantalla(`<h2 id="t">Toca la letra</h2><div class="tren" id="tr"></div><div class="pista"></div><button class="letra" id="l"></button>`);
+const t=document.getElementById('t'),tr=document.getElementById('tr'),l=document.getElementById('l');
+tr.innerHTML=L.map(()=>'<div class="vagon hueco"></div>').join('');l.textContent=L[0];
+l.onclick=()=>{if(i>=L.length){nombre();return}const v=tr.children[i];v.className='vagon';v.textContent=L[i];v.style.display='grid';v.style.placeItems='center';v.style.border='4px solid var(--tinta)';nota(330+i*40);decir(L[i]==='Y'?'i griega':L[i]);i++;
+if(i<L.length)l.textContent=L[i];else{t.textContent='¡Emyr Elías!';l.textContent='Otra vez';l.style.fontSize='2.4rem';const m=turno;setTimeout(()=>{if(m===turno){alegre();decir('¡Muy bien! Dice Emyr Elías')}},900)}}}
+const azar=l=>[...l].sort(()=>Math.random()-.5);
+const COLOR={carro:'verde',tren:'azul',avion:'blanco',bus:'amarillo',moto:'morado',camion:'naranja'};
+const RETOS=[...Object.keys(V).map(k=>({ok:[k],q:'¿Dónde está '+V[k][0]+'?'})),
+...Object.entries(COLOR).map(([k,c])=>({ok:[k],q:'¿Cuál es de color '+c+'?',de:Object.keys(COLOR)})),
+{ok:['avion','helicoptero','cohete'],q:'¿Cuál vuela?'},{ok:['barco'],q:'¿Cuál va por el agua?'},{ok:['tren'],q:'¿Cuál va por los rieles?'}];
+function premio(titulo,otra){pantalla(`<h2>${titulo}</h2><div class="copa">🏆</div><div class="pasa">${V.carro[1]}</div><div class="pista"></div><div class="rejilla"><button id="o">Otra vez</button><button id="f">Terminé</button></div>`);o.onclick=otra;f.onclick=inicio;alegre();decir(titulo)}
+function busca(n,hechos){if(n>=8){premio('¡Ganaste la carrera, Emyr Elías!',()=>busca(0,[]));return}
+const i=azar(RETOS.map((_,i)=>i).filter(i=>!hechos.includes(i)))[0],R=RETOS[i],ok=azar(R.ok)[0];
+const otros=azar((R.de||Object.keys(V)).filter(k=>!R.ok.includes(k))).slice(0,n<4?1:2),ks=azar([ok,...otros]);
+pantalla(`<div class="estrellas">${'★'.repeat(n)}</div><h2>${R.q}</h2><div class="rejilla">${ks.map(tarjeta).join('')}</div><p style="text-align:center"><button id="r">🔁 Escuchar</button></p>`);
+const preg='Emyr, '+R.q;decir(preg);r.onclick=()=>decir(preg);let listo=false;
+todos('[data-k]',b=>{if(listo)return;const k=b.dataset.k;if(k===ok){listo=true;b.classList.add('brilla');alegre();decir('¡Sí! '+V[ok][0]);const m=turno;setTimeout(()=>{if(m===turno)busca(n+1,[...hechos,i])},2200)}else{decir('Ese es '+V[k][0]+'. Mira, aquí está '+V[ok][0]);app.querySelector(`[data-k="${ok}"]`).classList.add('brilla')}})}
+let piezas=2;
+function elegir(){pantalla(`<h2>Elige tu rompecabezas</h2><div class="rejilla"><button data-n="2">2 piezas</button><button data-n="4">4 piezas</button></div><h2></h2><div class="rejilla">${Object.keys(V).map(tarjeta).join('')}</div>`);
+const marca=()=>app.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('brilla',+b.dataset.n===piezas));marca();
+todos('[data-n]',b=>{piezas=+b.dataset.n;marca()});todos('[data-k]',b=>puzzle(b.dataset.k))}
+function puzzle(k){const filas=piezas===4?2:1,h=110/filas;
+const trozo=i=>V[k][1].replace('viewBox="0 0 160 110"',`viewBox="${(i%2)*80} ${Math.floor(i/2)*h} 80 ${h}"`);
+const ids=[...Array(piezas).keys()];let mezcla=azar(ids),sel=null,puestas=0;if(mezcla.every((v,i)=>v===i))mezcla.reverse();
+pantalla(`<h2 id="t">Arma ${V[k][0]}</h2><div class="tablero"><div class="sombra">${V[k][1]}</div>${ids.map(i=>`<button class="casa" data-c="${i}" aria-label="Espacio ${i+1}" style="aspect-ratio:80/${h}"></button>`).join('')}</div><div class="rejilla">${mezcla.map(i=>`<button data-z="${i}" aria-label="Pieza">${trozo(i)}</button>`).join('')}</div><h2></h2><div class="rejilla">${['Más','Ayuda','Terminé','Descanso'].map(x=>`<button data-s="${x}">${x}</button>`).join('')}</div>`);
+decir('Emyr, arma '+V[k][0]);
+const pista=()=>app.querySelector(`[data-c="${sel.dataset.z}"]`).classList.add('brilla');
+todos('[data-z]',b=>{app.querySelectorAll('.brilla').forEach(x=>x.classList.remove('brilla'));sel=b;b.classList.add('brilla');nota(440);pista()});
+todos('[data-c]',c=>{if(!sel){decir('Primero toca una pieza');return}if(c.dataset.c!==sel.dataset.z){decir('Va aquí');pista();return}
+c.innerHTML=trozo(+c.dataset.c);c.disabled=true;c.classList.remove('brilla');sel.style.visibility='hidden';sel=null;nota(660);
+if(++puestas===piezas){const m=turno;decir('¡'+V[k][0]+'! Muy bien, Emyr');setTimeout(()=>{if(m===turno)premio('¡Armaste '+V[k][0]+', Emyr!',elegir)},2500)}});
+todos('[data-s]',b=>{const x=b.dataset.s;decir({'Más':'Quiero más','Ayuda':'Necesito ayuda','Terminé':'Ya terminé','Descanso':'Quiero descansar'}[x]);
+if(x==='Ayuda'){sel=sel||app.querySelector('[data-z]:not([style*=hidden])');if(sel){sel.classList.add('brilla');pista()}}})}
+document.getElementById('inicio').onclick=()=>{window.speechSynthesis&&speechSynthesis.cancel();inicio()};
+document.getElementById('voz').onclick=e=>{conSonido=!conSonido;if(!conSonido&&window.speechSynthesis)speechSynthesis.cancel();e.target.textContent=conSonido?'🔊 Sonido sí':'🔇 Sonido no'};
+inicio();
+</script>
+
+</body></html>
